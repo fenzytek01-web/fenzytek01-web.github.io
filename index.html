@@ -102,6 +102,7 @@
     <button class="tab" data-f="n8n">n8n</button>
     <button class="tab" data-f="shots">Canvas screenshots</button>
   </div>
+  <p class="hint">Tap a project card to see the workflow canvas, how it works and the results.</p>
   <div class="gallery" id="gallery">
     <button class="g" data-t="make" data-full="assets/img/info-02.webp" data-cap="Daily content automation: Airtable to Telegram and Instagram"><img loading="lazy" src="assets/img/info-02.webp" alt="Daily content automation"><b>Daily content automation</b><span>Airtable → Telegram → Instagram</span></button>
     <button class="g" data-t="make" data-full="assets/img/info-03.webp" data-cap="Lead capture automation: Facebook Lead Ads to Airtable"><img loading="lazy" src="assets/img/info-03.webp" alt="Lead capture automation"><b>Lead capture</b><span>Facebook Lead Ads → Airtable</span></button>
@@ -192,7 +193,9 @@
 
 <footer class="foot wrap"><span>© <span id="yr">2026</span> FenzyTek · Ifeoluwa Ajiboye</span><a href="#top">Back to top ↑</a></footer>
 
+<div class="pm" id="pm" hidden role="dialog" aria-modal="true"><div class="pm-panel"><button class="pm-x" aria-label="Close">×</button><div id="pm-body"></div></div></div>
 <div class="lb" id="lb" hidden><button class="x" aria-label="Close">×</button><img alt=""><p></p></div>
+<script src="projects.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

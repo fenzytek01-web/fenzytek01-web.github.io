@@ -13,8 +13,25 @@
   var lb=$('#lb'),lbi=$('img',lb),lbp=$('p',lb);
   function open(src,cap){lbi.src=src;lbi.alt=cap||'';lbp.textContent=cap||'';lb.hidden=false;document.body.style.overflow='hidden'}
   function close(){lb.hidden=true;lbi.src='';document.body.style.overflow=''}
-  document.addEventListener('click',function(e){var b=e.target.closest('[data-full]');if(b){open(b.dataset.full,b.dataset.cap);return}if(!lb.hidden&&(e.target===lb||e.target.classList.contains('x')))close()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close()});
+  var pm=$('#pm'),pmb=$('#pm-body');
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function li(a){return a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')}
+  function openProj(k){var p=window.PROJECTS&&window.PROJECTS[k];if(!p)return false;
+    pmb.innerHTML='<p class="pm-tag">'+esc(p.tag)+'</p><h3 class="pm-t">'+esc(p.t)+'</h3><p class="pm-sum">'+esc(p.sum)+'</p>'+
+    '<div class="pm-imgs"><figure><button data-full="assets/img/'+k+'.webp" data-cap="'+esc(p.t)+' — overview"><img src="assets/img/'+k+'.webp" alt="'+esc(p.t)+' overview infographic"></button><figcaption>Project overview</figcaption></figure>'+
+    (p.shot?'<figure><button data-full="assets/img/'+p.shot+'" data-cap="'+esc(p.t)+' — workflow canvas"><img src="assets/img/'+p.shot+'" alt="'+esc(p.t)+' workflow canvas screenshot"></button><figcaption>The actual workflow canvas</figcaption></figure>':'')+'</div>'+
+    '<h4>How it works</h4><ol class="pm-steps">'+li(p.steps)+'</ol>'+
+    '<div class="pm-ba"><div><h4>Before</h4><ul class="no">'+li(p.before)+'</ul></div><div><h4>After</h4><ul class="yes">'+li(p.after)+'</ul></div></div>'+
+    '<h4>Results</h4><ul class="pm-res">'+li(p.res)+'</ul>'+
+    '<a class="btn" href="#contact" data-close="1">Want something like this? Get in touch</a>';
+    pm.hidden=false;pm.scrollTop=0;document.body.style.overflow='hidden';return true}
+  function closeProj(){pm.hidden=true;pmb.innerHTML='';document.body.style.overflow=''}
+  document.addEventListener('click',function(e){
+    var g=e.target.closest('.g[data-full]');
+    if(g&&g.dataset.t!=='shots'){var m=g.dataset.full.match(/(info-\d+)/);if(m&&openProj(m[1]))return}
+    if(!pm.hidden&&(e.target===pm||e.target.classList.contains('pm-x')||e.target.closest('[data-close]'))){closeProj();return}
+    var b=e.target.closest('[data-full]');if(b){open(b.dataset.full,b.dataset.cap);return}if(!lb.hidden&&(e.target===lb||e.target.classList.contains('x')))close()});
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!lb.hidden)close();else if(!pm.hidden)closeProj()});
   // reveal on scroll
   var rv=$$('.wrap > h2, .cards article, .reviews figure, .vid, .steps li, .case-grid, .verify');
   rv.forEach(function(el){el.classList.add('rv')});
