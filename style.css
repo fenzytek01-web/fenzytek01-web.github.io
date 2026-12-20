@@ -122,6 +122,7 @@ figcaption small{display:block;color:var(--mut);font-weight:400}
   .cards,.gallery,.steps,.vids{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,auto)}
   .wrap{padding-top:4rem}
+  .hero.wrap{padding-top:6.5rem}
   .foot{flex-direction:column;gap:.6rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
